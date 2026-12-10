@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- مضيف: 127.0.0.1
--- وقت الجيل: 04 ديسمبر 2026 الساعة 19:32
+-- وقت الجيل: 09 ديسمبر 2026 الساعة 11:24
 -- إصدار الخادم: 10.11.16-MariaDB
 -- نسخة PHP: 8.3.36
 
@@ -152,36 +152,6 @@ DELIMITER ;
 -- --------------------------------------------------------
 
 --
--- بنية الجدول `branches`
---
-
-CREATE TABLE `branches` (
-  `branch_id` int(11) NOT NULL,
-  `branch_name` varchar(100) NOT NULL,
-  `city` varchar(50) NOT NULL,
-  `address` varchar(200) DEFAULT NULL,
-  `phone` varchar(20) DEFAULT NULL,
-  `branch_type` enum('Men','Ladies') NOT NULL,
-  `created_at` timestamp NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- إرجاع أو استيراد بيانات الجدول `branches`
---
-
-INSERT INTO `branches` (`branch_id`, `branch_name`, `city`, `address`, `phone`, `branch_type`, `created_at`) VALUES
-(1, 'فرع طريق الملك', 'جدة', 'طريق الملك عبدالعزيز، حي الشاطئ', '0120000001', 'Men', '2026-12-04 17:57:48'),
-(2, 'فرع التحلية', 'الرياض', 'شارع الأمير محمد بن عبدالعزيز', '0110000002', 'Men', '2026-12-04 17:57:48'),
-(3, 'فرع الحمراء للسيدات', 'جدة', 'حي الحمراء، شارع فلسطين', '0120000003', 'Ladies', '2026-12-04 17:57:48'),
-(7, 'فرع أبحر الشمالية', 'جدة', 'طريق الأمير عبدالمجيد، حي أبحر الشمالية', '0120000004', 'Men', '2026-12-04 18:19:04'),
-(8, 'فرع العليا للسيدات', 'الرياض', 'طريق الملك فهد، حي العليا', '0110000005', 'Ladies', '2026-12-04 18:19:04'),
-(9, 'فرع الكورنيش', 'الخبر', 'طريق الملك فيصل، حي الحزام الذهبي', '0130000006', 'Men', '2026-12-04 18:19:04'),
-(10, 'فرع الشاطئ للسيدات', 'الدمام', 'طريق الخليج، حي الشاطئ الغربي', '0130000007', 'Ladies', '2026-12-04 18:19:04'),
-(11, 'فرع العوالي', 'مكة المكرمة', 'شارع إبراهيم الجفالي، حي العوالي', '0120000008', 'Men', '2026-12-04 18:19:04');
-
--- --------------------------------------------------------
-
---
 -- بنية الجدول `classes`
 --
 
@@ -189,7 +159,7 @@ CREATE TABLE `classes` (
   `class_id` int(11) NOT NULL,
   `class_name` varchar(100) NOT NULL,
   `trainer_id` int(11) DEFAULT NULL,
-  `branch_id` int(11) NOT NULL,
+  `branch_id` int(11) DEFAULT NULL,
   `schedule_time` datetime NOT NULL,
   `max_capacity` int(11) DEFAULT 20
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -322,37 +292,6 @@ INSERT INTO `member_checkins` (`checkin_id`, `member_id`, `branch_id`, `checkin_
 -- --------------------------------------------------------
 
 --
--- بنية الجدول `payments`
---
-
-CREATE TABLE `payments` (
-  `payment_id` int(11) NOT NULL,
-  `subscription_id` int(11) NOT NULL,
-  `amount` decimal(10,2) NOT NULL,
-  `payment_method` enum('Mada','Credit Card','Apple Pay','Cash') NOT NULL,
-  `payment_date` timestamp NULL DEFAULT current_timestamp(),
-  `payment_status` enum('Paid','Pending','Refunded') DEFAULT 'Paid'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- إرجاع أو استيراد بيانات الجدول `payments`
---
-
-INSERT INTO `payments` (`payment_id`, `subscription_id`, `amount`, `payment_method`, `payment_date`, `payment_status`) VALUES
-(1, 1, 4800.00, 'Mada', '2026-12-04 17:57:48', 'Paid'),
-(2, 2, 1450.00, 'Apple Pay', '2026-12-04 17:57:48', 'Paid'),
-(3, 3, 2600.00, 'Credit Card', '2026-12-04 17:57:48', 'Paid'),
-(4, 4, 4800.00, 'Mada', '2026-12-04 18:14:01', 'Paid'),
-(5, 5, 2600.00, 'Apple Pay', '2026-12-04 18:14:01', 'Paid'),
-(6, 6, 1450.00, 'Cash', '2026-12-04 18:14:01', 'Paid'),
-(7, 7, 4800.00, 'Credit Card', '2026-12-04 18:14:01', 'Paid'),
-(8, 8, 2600.00, 'Mada', '2026-12-04 18:14:01', 'Paid'),
-(9, 9, 4800.00, 'Apple Pay', '2026-12-04 18:14:01', 'Paid'),
-(10, 10, 1450.00, 'Credit Card', '2026-12-04 18:14:01', 'Paid');
-
--- --------------------------------------------------------
-
---
 -- بنية الجدول `personal_training_sessions`
 --
 
@@ -379,165 +318,6 @@ INSERT INTO `personal_training_sessions` (`session_id`, `member_id`, `trainer_id
 (4, 2, 6, 2, '2026-12-09 18:00:00', 60, 300.00, 'Scheduled', 'جلسة تأهيل لمرونة مفصل الكتف'),
 (5, 9, 7, 3, '2026-12-10 17:30:00', 60, 240.00, 'Scheduled', 'تقييم التوازن والمرونة وبناء جدول بيلاتس'),
 (6, 10, 8, 3, '2026-12-10 19:00:00', 45, 210.00, 'Scheduled', 'جلسة كارديو فردية لرفع اللياقة القلبية');
-
--- --------------------------------------------------------
-
---
--- بنية الجدول `subscriptions`
---
-
-CREATE TABLE `subscriptions` (
-  `subscription_id` int(11) NOT NULL,
-  `member_id` int(11) NOT NULL,
-  `plan_id` int(11) NOT NULL,
-  `start_date` date NOT NULL,
-  `end_date` date NOT NULL,
-  `status` enum('Active','Frozen','Expired','Cancelled') DEFAULT 'Active'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- إرجاع أو استيراد بيانات الجدول `subscriptions`
---
-
-INSERT INTO `subscriptions` (`subscription_id`, `member_id`, `plan_id`, `start_date`, `end_date`, `status`) VALUES
-(1, 1, 3, '2026-01-01', '2027-01-01', 'Active'),
-(2, 2, 1, '2026-10-01', '2027-01-01', 'Active'),
-(3, 3, 2, '2026-05-01', '2026-11-01', 'Expired'),
-(4, 4, 3, '2026-06-01', '2027-06-01', 'Active'),
-(5, 5, 2, '2026-09-01', '2027-03-01', 'Active'),
-(6, 6, 1, '2026-08-01', '2026-11-01', 'Expired'),
-(7, 7, 3, '2026-03-01', '2027-03-01', 'Active'),
-(8, 8, 2, '2026-07-15', '2027-01-15', 'Frozen'),
-(9, 9, 3, '2026-04-01', '2027-04-01', 'Active'),
-(10, 10, 1, '2026-11-01', '2027-02-01', 'Active');
-
--- --------------------------------------------------------
-
---
--- بنية الجدول `subscription_freezes`
---
-
-CREATE TABLE `subscription_freezes` (
-  `freeze_id` int(11) NOT NULL,
-  `subscription_id` int(11) NOT NULL,
-  `start_date` date NOT NULL,
-  `end_date` date NOT NULL,
-  `reason` varchar(255) DEFAULT NULL,
-  `request_status` enum('Pending','Approved','Rejected','Completed') DEFAULT 'Pending',
-  `requested_at` timestamp NULL DEFAULT current_timestamp()
-) ;
-
---
--- إرجاع أو استيراد بيانات الجدول `subscription_freezes`
---
-
-INSERT INTO `subscription_freezes` (`freeze_id`, `subscription_id`, `start_date`, `end_date`, `reason`, `request_status`, `requested_at`) VALUES
-(1, 1, '2026-07-01', '2026-07-15', 'سفر خارج المملكة', 'Completed', '2026-12-04 18:20:46'),
-(2, 2, '2026-12-15', '2026-12-25', 'ظروف اختبارات جامعية', 'Pending', '2026-12-04 18:20:46'),
-(3, 8, '2026-12-01', '2026-12-15', 'إجازة عمل مؤقتة', 'Approved', '2026-12-04 18:20:46');
-
---
--- القوادح `subscription_freezes`
---
-DELIMITER $$
-CREATE TRIGGER `trg_check_freeze_before_insert` BEFORE INSERT ON `subscription_freezes` FOR EACH ROW BEGIN
-    DECLARE v_allowed_days INT;
-    DECLARE v_used_days INT;
-    DECLARE v_requested_days INT;
-    DECLARE v_sub_status VARCHAR(20);
-
-    SELECT s.status, p.freeze_days_allowed
-    INTO v_sub_status, v_allowed_days
-    FROM subscriptions s
-    JOIN membership_plans p ON s.plan_id = p.plan_id
-    WHERE s.subscription_id = NEW.subscription_id;
-
-    IF v_sub_status NOT IN ('Active', 'Frozen') THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'لا يمكن تجميد اشتراك منتهٍ أو ملغى.';
-    END IF;
-
-    SET v_requested_days = DATEDIFF(NEW.end_date, NEW.start_date);
-
-    SELECT COALESCE(SUM(DATEDIFF(end_date, start_date)), 0)
-    INTO v_used_days
-    FROM subscription_freezes
-    WHERE subscription_id = NEW.subscription_id
-      AND request_status IN ('Approved', 'Completed');
-
-    IF (v_used_days + v_requested_days) > v_allowed_days THEN
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'تجاوزت الحد الأقصى لأيام التجميد المسموحة في هذه الباقة.';
-    END IF;
-END
-$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trg_check_freeze_before_update` BEFORE UPDATE ON `subscription_freezes` FOR EACH ROW BEGIN
-    DECLARE v_allowed_days INT;
-    DECLARE v_used_days INT;
-    DECLARE v_requested_days INT;
-
-    IF NEW.request_status = 'Approved' AND OLD.request_status != 'Approved' THEN
-        SELECT p.freeze_days_allowed
-        INTO v_allowed_days
-        FROM subscriptions s
-        JOIN membership_plans p ON s.plan_id = p.plan_id
-        WHERE s.subscription_id = NEW.subscription_id;
-
-        SET v_requested_days = DATEDIFF(NEW.end_date, NEW.start_date);
-
-        SELECT COALESCE(SUM(DATEDIFF(end_date, start_date)), 0)
-        INTO v_used_days
-        FROM subscription_freezes
-        WHERE subscription_id = NEW.subscription_id
-          AND request_status IN ('Approved', 'Completed')
-          AND freeze_id != NEW.freeze_id;
-
-        IF (v_used_days + v_requested_days) > v_allowed_days THEN
-            SIGNAL SQLSTATE '45000'
-            SET MESSAGE_TEXT = 'تعذر اعتماد الطلب: مجموع أيام التجميد يتجاوز رصيد الباقة.';
-        END IF;
-    END IF;
-END
-$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trg_extend_sub_after_insert` AFTER INSERT ON `subscription_freezes` FOR EACH ROW BEGIN
-    DECLARE v_freeze_days INT;
-
-    IF NEW.request_status = 'Approved' THEN
-        SET v_freeze_days = DATEDIFF(NEW.end_date, NEW.start_date);
-
-        UPDATE subscriptions
-        SET end_date = DATE_ADD(end_date, INTERVAL v_freeze_days DAY),
-            status = CASE
-                WHEN CURDATE() BETWEEN NEW.start_date AND NEW.end_date THEN 'Frozen'
-                ELSE status
-            END
-        WHERE subscription_id = NEW.subscription_id;
-    END IF;
-END
-$$
-DELIMITER ;
-DELIMITER $$
-CREATE TRIGGER `trg_extend_sub_after_update` AFTER UPDATE ON `subscription_freezes` FOR EACH ROW BEGIN
-    DECLARE v_freeze_days INT;
-
-    IF OLD.request_status != 'Approved' AND NEW.request_status = 'Approved' THEN
-        SET v_freeze_days = DATEDIFF(NEW.end_date, NEW.start_date);
-
-        UPDATE subscriptions
-        SET end_date = DATE_ADD(end_date, INTERVAL v_freeze_days DAY),
-            status = CASE
-                WHEN CURDATE() BETWEEN NEW.start_date AND NEW.end_date THEN 'Frozen'
-                ELSE status
-            END
-        WHERE subscription_id = NEW.subscription_id;
-    END IF;
-END
-$$
-DELIMITER ;
 
 -- --------------------------------------------------------
 
@@ -570,18 +350,11 @@ INSERT INTO `trainers` (`trainer_id`, `full_name`, `specialty`, `branch_id`, `hi
 --
 
 --
--- فهارس للجدول `branches`
---
-ALTER TABLE `branches`
-  ADD PRIMARY KEY (`branch_id`);
-
---
 -- فهارس للجدول `classes`
 --
 ALTER TABLE `classes`
   ADD PRIMARY KEY (`class_id`),
-  ADD KEY `trainer_id` (`trainer_id`),
-  ADD KEY `branch_id` (`branch_id`);
+  ADD KEY `trainer_id` (`trainer_id`);
 
 --
 -- فهارس للجدول `class_bookings`
@@ -596,8 +369,7 @@ ALTER TABLE `class_bookings`
 --
 ALTER TABLE `members`
   ADD PRIMARY KEY (`member_id`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD KEY `home_branch_id` (`home_branch_id`);
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- فهارس للجدول `membership_plans`
@@ -610,15 +382,7 @@ ALTER TABLE `membership_plans`
 --
 ALTER TABLE `member_checkins`
   ADD PRIMARY KEY (`checkin_id`),
-  ADD KEY `idx_checkin_member_time` (`member_id`,`checkin_time`),
-  ADD KEY `idx_checkin_branch_time` (`branch_id`,`checkin_time`);
-
---
--- فهارس للجدول `payments`
---
-ALTER TABLE `payments`
-  ADD PRIMARY KEY (`payment_id`),
-  ADD KEY `subscription_id` (`subscription_id`);
+  ADD KEY `idx_checkin_member_time` (`member_id`,`checkin_time`);
 
 --
 -- فهارس للجدول `personal_training_sessions`
@@ -626,40 +390,17 @@ ALTER TABLE `payments`
 ALTER TABLE `personal_training_sessions`
   ADD PRIMARY KEY (`session_id`),
   ADD UNIQUE KEY `uq_trainer_slot` (`trainer_id`,`session_datetime`),
-  ADD KEY `member_id` (`member_id`),
-  ADD KEY `branch_id` (`branch_id`);
-
---
--- فهارس للجدول `subscriptions`
---
-ALTER TABLE `subscriptions`
-  ADD PRIMARY KEY (`subscription_id`),
-  ADD KEY `member_id` (`member_id`),
-  ADD KEY `plan_id` (`plan_id`);
-
---
--- فهارس للجدول `subscription_freezes`
---
-ALTER TABLE `subscription_freezes`
-  ADD PRIMARY KEY (`freeze_id`),
-  ADD KEY `subscription_id` (`subscription_id`);
+  ADD KEY `member_id` (`member_id`);
 
 --
 -- فهارس للجدول `trainers`
 --
 ALTER TABLE `trainers`
-  ADD PRIMARY KEY (`trainer_id`),
-  ADD KEY `branch_id` (`branch_id`);
+  ADD PRIMARY KEY (`trainer_id`);
 
 --
 -- AUTO_INCREMENT for dumped tables
 --
-
---
--- AUTO_INCREMENT for table `branches`
---
-ALTER TABLE `branches`
-  MODIFY `branch_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `classes`
@@ -692,28 +433,10 @@ ALTER TABLE `member_checkins`
   MODIFY `checkin_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
--- AUTO_INCREMENT for table `payments`
---
-ALTER TABLE `payments`
-  MODIFY `payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-
---
 -- AUTO_INCREMENT for table `personal_training_sessions`
 --
 ALTER TABLE `personal_training_sessions`
   MODIFY `session_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
-
---
--- AUTO_INCREMENT for table `subscriptions`
---
-ALTER TABLE `subscriptions`
-  MODIFY `subscription_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
-
---
--- AUTO_INCREMENT for table `subscription_freezes`
---
-ALTER TABLE `subscription_freezes`
-  MODIFY `freeze_id` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `trainers`
@@ -753,31 +476,12 @@ ALTER TABLE `member_checkins`
   ADD CONSTRAINT `member_checkins_ibfk_2` FOREIGN KEY (`branch_id`) REFERENCES `branches` (`branch_id`);
 
 --
--- قيود الجداول `payments`
---
-ALTER TABLE `payments`
-  ADD CONSTRAINT `payments_ibfk_1` FOREIGN KEY (`subscription_id`) REFERENCES `subscriptions` (`subscription_id`) ON DELETE CASCADE;
-
---
 -- قيود الجداول `personal_training_sessions`
 --
 ALTER TABLE `personal_training_sessions`
   ADD CONSTRAINT `personal_training_sessions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`) ON DELETE CASCADE,
   ADD CONSTRAINT `personal_training_sessions_ibfk_2` FOREIGN KEY (`trainer_id`) REFERENCES `trainers` (`trainer_id`),
   ADD CONSTRAINT `personal_training_sessions_ibfk_3` FOREIGN KEY (`branch_id`) REFERENCES `branches` (`branch_id`);
-
---
--- قيود الجداول `subscriptions`
---
-ALTER TABLE `subscriptions`
-  ADD CONSTRAINT `subscriptions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`member_id`) ON DELETE CASCADE,
-  ADD CONSTRAINT `subscriptions_ibfk_2` FOREIGN KEY (`plan_id`) REFERENCES `membership_plans` (`plan_id`);
-
---
--- قيود الجداول `subscription_freezes`
---
-ALTER TABLE `subscription_freezes`
-  ADD CONSTRAINT `subscription_freezes_ibfk_1` FOREIGN KEY (`subscription_id`) REFERENCES `subscriptions` (`subscription_id`) ON DELETE CASCADE;
 
 --
 -- قيود الجداول `trainers`
